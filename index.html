@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#e9ebec" />
+    <title>Uma carta</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23a8283f' d='M16 28C6 20 3 15.500 3 11a6.500 6.500 0 0 1 13-2 6.500 6.500 0 0 1 13 2c0 4.500-3 9-13 17z'/></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-phase="closed">
+    <main>
+      <section class="stage" id="stage">
+        <h1 class="visually-hidden">Uma carta</h1>
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <svg class="back" viewBox="0 0 300 200">
+            <defs>
+              <pattern id="lining" width="64" height="52" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+                <rect width="64" height="52" fill="#f5b21a" />
+                <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 14L12 8L17 15L23 9M40 34L49 31L58 35M44 8L48 15M14 40L21 35" />
+                  <path d="M31 24L36 18M4 28L10 30" stroke="#231f20" />
+                </g>
+              </pattern>
+              <linearGradient id="fold-left" x1="0" x2="1"><stop stop-color="#fbfbfa" /><stop offset="1" stop-color="#eceae8" /></linearGradient>
+              <linearGradient id="fold-right" x1="1" x2="0"><stop stop-color="#fbfbfa" /><stop offset="1" stop-color="#eceae8" /></linearGradient>
+              <linearGradient id="fold-bottom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#f8f7f6" /></linearGradient>
+              <radialGradient id="wax" cx="0.36" cy="0.3" r="0.8"><stop stop-color="#d3485c" /><stop offset="0.6" stop-color="#b02a41" /><stop offset="1" stop-color="#8f1d32" /></radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="url(#lining)" />
+          </svg>
+          <div class="sheet"><i></i><i></i><i></i><i></i></div>
+          <svg class="pocket" viewBox="0 0 300 200">
+            <path d="M0 0L150 112L0 200Z" fill="url(#fold-left)" />
+            <path d="M300 0L150 112L300 200Z" fill="url(#fold-right)" />
+            <path d="M0 201L138 100Q150 91 162 100L300 201Z" fill="#231f20" opacity="0.07" transform="translate(0 -2.500)" />
+            <path d="M0 200L138 99Q150 90 162 99L300 200Z" fill="url(#fold-bottom)" stroke="#dedbd8" stroke-width="0.700" />
+          </svg>
+          <div class="flap">
+            <svg class="flap-inside" viewBox="0 0 300 130">
+              <path d="M0 0H300L163 121Q150 132 137 121Z" fill="#fff" />
+              <path d="M14 0H286L161 110Q150 119 139 110Z" fill="url(#lining)" />
+            </svg>
+            <svg class="flap-outside" viewBox="0 0 300 130">
+              <path d="M0 0H300L163 121Q150 132 137 121Z" fill="#fff" stroke="#e3e0dd" stroke-width="0.700" />
+              <path d="M17 5.500H283L161 113Q150 122 139 113Z" fill="none" stroke="#f5b21a" stroke-width="1.100" />
+            </svg>
+          </div>
+          <svg class="seal" viewBox="0 0 64 64">
+            <path d="M32 3C40 1 47 6 52 11C59 16 62 24 61 33C62 42 57 50 50 55C44 61 35 62 27 61C18 61 10 56 6 48C1 41 2 31 5 23C8 13 20 4 32 3Z" fill="url(#wax)" />
+            <circle cx="32" cy="32" r="21" fill="none" stroke="#7d1729" stroke-opacity="0.450" stroke-width="1.600" />
+            <path d="M32 45C23 38 19.500 33.500 19.500 28.500a6.300 6.300 0 0 1 12.500-1.900 6.300 6.300 0 0 1 12.500 1.900C44.500 33.500 41 38 32 45Z" fill="#e06a7b" stroke="#7d1729" stroke-opacity="0.350" />
+          </svg>
+        </div>
+        <form id="password-form" novalidate>
+          <label for="password">Essa carta tem senha</label>
+          <div class="field">
+            <svg class="padlock" viewBox="0 0 40 46" aria-hidden="true">
+              <path class="shackle" d="M12 20V12.500a8 8 0 0 1 16 0V20" fill="none" stroke="#231f20" stroke-width="3.600" stroke-linecap="round" />
+              <path d="M20 43.500C8.500 35.500 3.500 30.500 3.500 24.500a8.500 8.500 0 0 1 16.500-3 8.500 8.500 0 0 1 16.500 3C36.500 30.500 31.500 35.500 20 43.500Z" fill="url(#wax)" />
+              <path d="M20 25a3 3 0 0 1 1.500 5.600L22.300 35H17.700L18.500 30.600A3 3 0 0 1 20 25Z" fill="#fff" />
+            </svg>
+            <input id="password" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="hint notice" />
+            <button type="submit" id="unlock">Abrir</button>
+          </div>
+          <p id="hint"></p>
+          <p id="notice" role="status"></p>
+        </form>
+      </section>
+      <section class="reader" id="reader" hidden>
+        <article class="book" id="book" tabindex="-1" aria-label="Carta"></article>
+        <nav aria-label="Páginas da carta">
+          <button type="button" id="previous" aria-label="Página anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19" /></svg></button>
+          <span id="counter" role="status"></span>
+          <button type="button" id="next" aria-label="Próxima página"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19" /></svg></button>
+        </nav>
+        <div class="actions">
+          <button type="button" id="close-letter">Guardar a carta</button>
+          <button type="button" id="toggle-player" aria-controls="player" aria-expanded="false" hidden>Ouvir a playlist</button>
+        </div>
+        <div id="player" hidden></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
