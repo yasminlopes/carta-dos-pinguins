@@ -1,0 +1,18 @@
+{
+  "name": "carta-dos-pinguins",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5195 --strictPort",
+    "build": "tsc && vite build",
+    "bundle": "node build/bundle.ts",
+    "preview": "vite preview --port 5195 --strictPort"
+  },
+  "devDependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}
