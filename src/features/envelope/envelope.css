@@ -1,0 +1,124 @@
+.stage {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 48px;
+  padding: 130px 24px 48px;
+  overflow: hidden;
+}
+
+.envelope {
+  position: relative;
+  width: min(78vw, 400px);
+  aspect-ratio: 3 / 2;
+  perspective: 1100px;
+  filter: drop-shadow(0 22px 26px rgb(35 31 32 / 0.16));
+  transition: transform 0.9s var(--ease-out), opacity 0.45s ease;
+}
+.envelope > * { position: absolute; }
+.back { inset: 0; width: 100%; height: 100%; border-radius: 8px; }
+.pocket { inset: 0; width: 100%; height: 100%; z-index: 3; border-radius: 8px; }
+
+.flap {
+  inset: 0 0 auto;
+  height: 65%;
+  z-index: 4;
+  transform-origin: top;
+  transform-style: preserve-3d;
+  transition: transform 0.8s 0.25s cubic-bezier(0.5, 0, 0.3, 1), z-index 0s 0.65s;
+}
+.flap svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 8px 8px 0 0; }
+.flap-outside { backface-visibility: hidden; transform: translateZ(0.5px); filter: drop-shadow(0 2px 3px rgb(35 31 32 / 0.16)); }
+
+.seal {
+  z-index: 5;
+  left: 50%;
+  top: 61%;
+  width: 18%;
+  translate: -50% -50%;
+  filter: drop-shadow(0 2px 3px rgb(35 31 32 / 0.32));
+  transition: scale 0.35s ease, opacity 0.35s ease;
+}
+
+.sheet {
+  z-index: 2;
+  inset: 6% 6% 5%;
+  display: grid;
+  align-content: start;
+  gap: 8%;
+  padding: 11% 11%;
+  border-radius: 6px;
+  background: var(--paper);
+  transition: transform 1.05s var(--ease-out);
+}
+.sheet i { height: 5px; border-radius: 9px; background: #e4e2e1; }
+.sheet i:first-child { width: 34%; background: #f5b21a; }
+.sheet i:last-child { width: 62%; }
+
+.lookout { bottom: calc(100% - 5px); width: 23%; transition: transform 0.45s ease, opacity 0.3s ease; }
+.left { left: 7%; }
+.right { right: 7%; }
+
+.lookout .penguin { transform-origin: 50% 96%; animation: breathe 1.7s ease-in-out infinite alternate, lean 9s ease-in-out infinite; }
+.lookout .eyes { transform-box: fill-box; transform-origin: center; animation: blink 4.3s infinite; }
+.left .wing { transform-box: fill-box; transform-origin: 0 0; animation: wave 9s steps(1) infinite; }
+.right .penguin { animation-name: breathe, hop; animation-duration: 1.4s, 9s; }
+.right .eyes { animation-duration: 5.9s; }
+@keyframes breathe { to { scale: 1.015 0.975; } }
+@keyframes blink { 0%, 94%, 100% { transform: none; } 96%, 97.5% { transform: scaleY(0.08); } }
+@keyframes lean { 0%, 12%, 46%, 100% { rotate: 0deg; } 18%, 40% { rotate: 6deg; } }
+@keyframes wave { 0%, 36%, 100% { transform: none; } 20%, 26%, 32% { transform: rotate(-95deg); } 23%, 29% { transform: rotate(-65deg); } }
+@keyframes hop {
+  0%, 46%, 76%, 100% { rotate: 0deg; translate: 0; }
+  50%, 58%, 66% { rotate: -5deg; translate: 0; }
+  54%, 62% { rotate: -5deg; translate: 0 -9px; }
+}
+.stage:has(.wrong) .lookout .penguin { animation: breathe 1.7s ease-in-out infinite alternate, refuse 0.22s ease-in-out 4 alternate; }
+@keyframes refuse { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+form { width: min(100%, 320px); text-align: center; transition: opacity 0.35s ease; }
+label { display: block; margin-bottom: 14px; font-size: 1.0625rem; font-weight: 500; }
+.field { display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--paper); }
+.field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
+input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.0625rem;
+}
+.padlock { flex: none; width: 28px; margin-left: 12px; overflow: visible; }
+.shackle { transform-origin: 28px 20px; transition: transform 0.25s ease; }
+body:not([data-phase='closed']) .shackle { transform: translateY(-4px) rotate(24deg); }
+#hint { margin-top: 14px; color: var(--ink-soft); font-size: 0.9375rem; }
+#notice { min-height: 3em; line-height: 1.5; text-wrap: balance; margin-top: 6px; color: var(--cherry); font-size: 0.9375rem; }
+.wrong .field { animation: shake 0.4s ease; }
+@keyframes shake {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+body:not([data-phase='closed']) form { opacity: 0; pointer-events: none; transition-delay: 0.3s; }
+body:not([data-phase='closed']) .seal { opacity: 0; scale: 1.35; }
+body:not([data-phase='closed']) .flap { transform: rotateX(180deg); z-index: 1; }
+body:not([data-phase='closed']) .envelope { transform: translateY(70px); }
+body:is([data-phase='rising'], [data-phase='reading']) .sheet { transform: translateY(-44%); }
+body[data-phase='reading'] .envelope { transform: translateY(150px) scale(1.06); opacity: 0; }
+body:not([data-phase='closed']) .lookout { opacity: 0; transform: translateY(-16px); }
+
+.closing .book { animation: leave 0.5s ease-in forwards; }
+.closing .reader > :not(.book) { opacity: 0; transition: opacity 0.25s; }
+.closing[data-phase='closed'] .seal { transition: scale 0.3s 1s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.15s 1s; }
+.closing[data-phase='closed'] .lookout { transition-delay: 1.3s; }
+.closing[data-phase='closed'] form { transition-delay: 1.4s; }
+
+@media (max-height: 560px) {
+  .stage { gap: 24px; padding-block: 92px 24px; }
+  .envelope { width: min(78vw, 250px); }
+}
