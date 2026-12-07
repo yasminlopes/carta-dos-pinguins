@@ -1,0 +1,30 @@
+# carta dos pinguins
+
+> Tem coisa que a gente precisa escrever, mesmo sem mandar.
+
+Uma carta que só abre com senha. O texto, as fotos e os desenhos são cifrados na hora do build (AES-GCM, chave derivada com PBKDF2), então nada disso vai aberto pro navegador, e a senha nem vai.
+
+## Usar
+
+```bash
+pnpm install
+cp .env.example .env
+pnpm dev
+```
+
+A carta, a senha e a dica ficam no `.env`, fora do git. No texto, linha em branco começa um parágrafo, `# ` vira título, `## ` vira subtítulo, `> ` vira despedida, `| ` vira bilhete e `~ nome` põe um desenho (um SVG do objeto `scenes`, exportado pelo `private/scenes.ts`, que também fica fora do git). `__assim__` sublinha, e `~ foto 1 2` mostra `LETTER_PHOTO_1` e `LETTER_PHOTO_2` (webp em base64). `LETTER_PLAYLIST` é opcional: o código de uma playlist do Spotify, que vira um botão de ouvir durante a leitura. O texto fica entre aspas simples, então não use apóstrofo nele.
+
+Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINT` e `LETTER_BUNDLE` (o conteúdo do `private/bundle.txt`). Mudou a carta, gere de novo. Nunca use o prefixo `VITE_`, porque ele manda o valor pro navegador.
+
+## Pastas
+
+- `src/core`: a senha e a carta trancada.
+- `src/features`: envelope, livro (`book`) e música (`player`), cada um com o seu código e o seu estilo.
+- `src/shared`: o que todo mundo usa (pinguins, cores, ajudantes de tela).
+- `build`: junta e cifra a carta na hora do build.
+
+## Cuidado
+
+O `vercel.json` só deixa rodar o código do próprio site e o tocador do Spotify, e pede pros buscadores não indexarem nada. Noutra hospedagem, repita esses cabeçalhos.
+
+A dica aparece na página. Senha curta dá pra descobrir por tentativa: prefira uma frase.
