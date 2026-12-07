@@ -76,8 +76,13 @@
 }
 .stage:has(.wrong) .lookout .penguin { animation: breathe 1.7s ease-in-out infinite alternate, refuse 0.22s ease-in-out 4 alternate; }
 @keyframes refuse { from { rotate: -7deg; } to { rotate: 7deg; } }
+.front { transition: transform 0.18s 0.18s ease-out; }
+.turned { position: absolute; inset: 0; width: 100%; overflow: visible; transform: scaleX(0); transition: transform 0.18s ease-in; }
+.turned g { transform-box: fill-box; transform-origin: bottom; animation: breathe 2.4s ease-in-out infinite alternate; }
+.stage:has(.resting) .front { transform: scaleX(0); transition: transform 0.18s ease-in; }
+.stage:has(.resting) .turned { transform: none; transition: transform 0.18s 0.18s ease-out; }
 
-form { width: min(100%, 320px); text-align: center; transition: opacity 0.35s ease; }
+form { display: flex; flex-direction: column; width: min(100%, 320px); text-align: center; transition: opacity 0.35s ease; }
 label { display: block; margin-bottom: 14px; font-size: 1.0625rem; font-weight: 500; }
 .field { display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: var(--paper); }
 .field:focus-within { box-shadow: 0 0 0 2px var(--ink); }
@@ -93,6 +98,9 @@ input {
   font: inherit;
   font-size: 1.0625rem;
 }
+#unlock { min-width: 88px; font-variant-numeric: tabular-nums; }
+.resting .field { opacity: 0.6; }
+.resting #unlock { cursor: default; }
 .padlock { flex: none; width: 28px; margin-left: 12px; overflow: visible; }
 .shackle { transform-origin: 28px 20px; transition: transform 0.25s ease; }
 body:not([data-phase='closed']) .shackle { transform: translateY(-4px) rotate(24deg); }
@@ -100,6 +108,8 @@ body:not([data-phase='closed']) .shackle { transform: translateY(-4px) rotate(24
 #hint span + span { animation: appear 0.6s ease; }
 @keyframes appear { from { opacity: 0; } }
 #notice { min-height: 3em; line-height: 1.5; text-wrap: balance; margin-top: 6px; color: var(--cherry); font-size: 0.9375rem; }
+.resting #notice { margin-top: 14px; }
+.resting #hint { order: 1; margin-top: 6px; visibility: hidden; }
 .wrong .field { animation: shake 0.4s ease; }
 @keyframes shake {
   20%, 60% { transform: translateX(-7px); }

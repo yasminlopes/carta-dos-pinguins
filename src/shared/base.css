@@ -43,7 +43,7 @@ button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 body[data-phase='reading'] .doodles svg:nth-last-child(-n + 5) { display: none; }
 
 @media (max-width: 600px) {
-  .doodles svg:nth-child(11) { display: none; }
+  .doodles svg:is(:nth-child(11), :nth-child(14), :nth-child(15), :nth-child(16)) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

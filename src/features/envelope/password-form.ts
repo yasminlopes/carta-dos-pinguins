@@ -1,9 +1,11 @@
 import { decryptLetter, hints } from '../../core/decrypt.ts';
 import type { Letter } from '../../core/types.ts';
 import { getElement } from '../../shared/dom.ts';
+import { countDown, forgetRests, getRestLeft, startRest } from './rest.ts';
 import { SCOLDINGS } from './scoldings.ts';
 
 const FAILURES_PER_HINT = 2;
+const FAILURES_PER_REST = 10;
 
 export function createPasswordForm(onUnlock: (letter: Letter) => Promise<void>) {
   const form = getElement<HTMLFormElement>('password-form');
@@ -31,7 +33,25 @@ export function createPasswordForm(onUnlock: (letter: Letter) => Promise<void>) 
     return SCOLDINGS[scolded++ % SCOLDINGS.length];
   }
 
+  async function rest() {
+    const label = submit.textContent;
+    showHints(hints.length);
+    form.classList.add('resting');
+    submit.disabled = true;
+    input.disabled = true;
+    input.value = '';
+    notice.textContent = 'Os pinguins cansaram de você. Volta daqui a pouco.';
+    await countDown((clock) => (submit.textContent = clock));
+    form.classList.remove('resting');
+    submit.textContent = label;
+    submit.disabled = false;
+    input.disabled = false;
+    notice.textContent = 'Pronto, os pinguins te perdoaram. Pode tentar de novo.';
+    input.focus({ preventScroll: true });
+  }
+
   showHints(1);
+  if (getRestLeft() > 0) rest();
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -48,12 +68,17 @@ export function createPasswordForm(onUnlock: (letter: Letter) => Promise<void>) 
     if (letter) {
       failures = 0;
       scolded = 0;
+      forgetRests();
       input.value = '';
       input.blur();
       await onUnlock(letter);
       showHints(1);
     } else {
       failures += 1;
+      if (failures % FAILURES_PER_REST === 0) {
+        startRest();
+        return rest();
+      }
       notice.textContent = getReply();
       form.classList.add('wrong');
       input.select();

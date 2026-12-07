@@ -61,6 +61,21 @@ export function penguinBody(kind: PenguinKind, { wing = 'M92 128C100 134 106 142
 export const penguin = (kind: PenguinKind, { mirrored = false, ...details }: PenguinDetails & { mirrored?: boolean } = {}) => `
 <svg class="penguin" viewBox="0 0 130 196" fill="none" stroke-linecap="round" aria-hidden="true"${mirrored ? ' style="transform:scaleX(-1)"' : ''}>${penguinBody(kind, details)}</svg>`;
 
+export function penguinFromBehind(kind: PenguinKind, feet: string) {
+  const top = kind === 'tall' ? 14 : 56;
+  return `
+  <path d="M-16 186H-5M5 186H16" stroke="${feet}" stroke-width="6" />
+  <path d="M0 ${top}C-20 ${top} -22 ${top + 24} -20 ${top + 40}C-34 ${top + 64} -34 150 -24 172C-14 184 14 184 24 172C34 150 34 ${top + 64} 20 ${top + 40}C22 ${top + 24} 20 ${top} 0 ${top}Z" fill="${BLACK}" />
+  <path d="M-24 ${top + 58}C-36 ${top + 72} -40 ${top + 86} -41 ${top + 98}M24 ${top + 58}C36 ${top + 72} 40 ${top + 86} 41 ${top + 98}" stroke="${BLACK}" stroke-width="9" />
+  <path d="M-7 178L0 187L7 178Z" fill="${BLACK}" />`;
+}
+
+const lookout = (side: 'left' | 'right', kind: PenguinKind) => `
+<div class="lookout ${side}">
+  <div class="front">${penguin(kind, { mirrored: side === 'right' })}</div>
+  <svg class="turned" viewBox="-65 0 130 196" fill="none" stroke-linecap="round"><g filter="url(#chalk)">${penguinFromBehind(kind, YELLOW)}</g></svg>
+</div>`;
+
 const shapes = ['M0 12L14 0L24 14L38 4', 'M0 16L14 0', 'M0 0L24 8', 'M0 8L26 0L50 10', 'M0 0L4 20'];
 export type Mark = [x: number, y: number, shape: number, dark?: 1];
 const marks: Mark[] = [
@@ -74,8 +89,5 @@ export const scatter = (marks: Mark[], className: string, color: string) => `<sv
 
 export function drawBackground(envelope: Element) {
   document.body.insertAdjacentHTML('afterbegin', chalk + scatter(marks, 'doodles', YELLOW));
-  envelope.insertAdjacentHTML(
-    'beforeend',
-    `<div class="lookout left">${penguin('tall')}</div><div class="lookout right">${penguin('short', { mirrored: true })}</div>`,
-  );
+  envelope.insertAdjacentHTML('beforeend', lookout('left', 'tall') + lookout('right', 'short'));
 }

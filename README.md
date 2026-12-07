@@ -25,6 +25,6 @@ Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINTS` e
 
 ## Cuidado
 
-O `vercel.json` só deixa rodar o código do próprio site e o tocador do Spotify, e pede pros buscadores não indexarem nada. Noutra hospedagem, repita esses cabeçalhos.
+O `vercel.json` só deixa rodar o código do próprio site e o tocador do Spotify, e pede pros buscadores não indexarem nada. Noutra hospedagem, repita esses cabeçalhos. E troque o endereço das tags `og:` no `index.html`, que montam a prévia do link com o `public/og.png`.
 
-As dicas ficam em `LETTER_HINTS`, separadas por `|`: a primeira aparece sempre, e as outras conforme a pessoa erra. Todas dão pra ler no código da página. Senha curta dá pra descobrir por tentativa: prefira uma frase.
+As dicas ficam em `LETTER_HINTS`, separadas por `|`: a primeira aparece sempre, e as outras conforme a pessoa erra. Todas dão pra ler no código da página. Senha curta dá pra descobrir por tentativa: prefira uma frase. A cada 10 erros os pinguins viram de costas e o campo trava por um tempo (1, 2, 5 e depois sempre 10 minutos), mas isso é só brincadeira no navegador, não é segurança.
