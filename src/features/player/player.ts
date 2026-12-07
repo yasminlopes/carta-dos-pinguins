@@ -1,9 +1,10 @@
-interface PlayerElements {
+interface PlayerOptions {
   toggle: HTMLButtonElement;
   player: HTMLElement;
+  onToggle: () => void;
 }
 
-export function createPlayer({ toggle, player }: PlayerElements) {
+export function createPlayer({ toggle, player, onToggle }: PlayerOptions) {
   let playlist = '';
 
   function setVisible(visible: boolean) {
@@ -20,12 +21,12 @@ export function createPlayer({ toggle, player }: PlayerElements) {
     frame.src = `https://open.spotify.com/embed/playlist/${encodeURIComponent(playlist)}`;
     player.replaceChildren(frame);
     player.hidden = false;
-    player.getBoundingClientRect();
   }
 
   toggle.addEventListener('click', () => {
     if (player.hidden) load();
     setVisible(!player.classList.contains('visible'));
+    onToggle();
   });
 
   return {

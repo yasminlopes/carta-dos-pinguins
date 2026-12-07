@@ -1,21 +1,23 @@
 import { REDUCED_MOTION } from '../../shared/dom.ts';
-import { createPage, paginate } from './paginate.ts';
+import { type Anchor, createPage, getAnchor, paginate } from './paginate.ts';
 
 const TWO_PAGES = matchMedia('(min-width: 820px)');
 const SWIPE_DISTANCE = 45;
 const RESIZE_TOLERANCE = 120;
 
-interface BookElements {
+interface BookOptions {
   book: HTMLElement;
   previous: HTMLButtonElement;
   next: HTMLButtonElement;
   counter: HTMLElement;
+  onMove: (anchor: Anchor | null) => void;
 }
 
-export function createBook({ book, previous, next, counter }: BookElements) {
+export function createBook({ book, previous, next, counter, onMove }: BookOptions) {
   let blocks: HTMLElement[] = [];
   let pages: HTMLElement[] = [];
   let current = 0;
+  let anchor: Anchor = { block: 0, word: 0 };
   let turning = false;
   let viewport = [0, 0];
 
@@ -31,6 +33,14 @@ export function createBook({ book, previous, next, counter }: BookElements) {
       ? [createFace(pageAt(index), 'page-left'), createFace(pageAt(index + 1), 'page-right')]
       : [createFace(pageAt(index), 'page-single')];
 
+  function findPage({ block, word }: Anchor) {
+    const index = pages.findLastIndex((page) => {
+      const start = getAnchor(page);
+      return start.block < block || (start.block === block && start.word <= word);
+    });
+    return Math.max(index - (index % step()), 0);
+  }
+
   function show() {
     book.replaceChildren(...openFaces(current));
     const last = Math.min(current + step(), pages.length);
@@ -40,25 +50,25 @@ export function createBook({ book, previous, next, counter }: BookElements) {
   }
 
   function layout() {
-    const progress = pages.length ? current / pages.length : 0;
     viewport = [innerWidth, innerHeight];
     book.classList.toggle('spread', step() === 2);
     book.replaceChildren();
     pages = paginate(blocks, book);
-    current = Math.round(progress * pages.length);
-    current -= current % step();
+    current = findPage(anchor);
     show();
   }
 
-  async function turn(direction: 1 | -1) {
-    const target = current + direction * step();
-    if (turning || target < 0 || target >= pages.length) return;
+  async function turnTo(target: number, destination = pages[target] && getAnchor(pages[target])) {
+    if (turning || target === current || !pages[target]) return;
     const origin = current;
+    const forward = target > origin;
     current = target;
+    anchor = destination;
+    onMove(target + step() >= pages.length ? null : anchor);
     if (REDUCED_MOTION.matches) return show();
 
     turning = true;
-    const [before, after] = direction > 0 ? [origin, target] : [target, origin];
+    const [before, after] = forward ? [origin, target] : [target, origin];
     const leaf = document.createElement('div');
     leaf.className = 'leaf';
     if (step() === 2) {
@@ -71,7 +81,7 @@ export function createBook({ book, previous, next, counter }: BookElements) {
     book.append(leaf);
     const frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
     await leaf
-      .animate(direction > 0 ? frames : frames.reverse(), {
+      .animate(forward ? frames : frames.reverse(), {
         duration: 850,
         easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
         fill: 'both',
@@ -80,6 +90,8 @@ export function createBook({ book, previous, next, counter }: BookElements) {
     turning = false;
     if (blocks.length) show();
   }
+
+  const turn = (direction: 1 | -1) => turnTo(current + direction * step());
 
   previous.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
@@ -106,11 +118,17 @@ export function createBook({ book, previous, next, counter }: BookElements) {
   });
 
   return {
-    open(newBlocks: HTMLElement[]) {
+    open(newBlocks: HTMLElement[], startAt: Anchor) {
       blocks = newBlocks;
-      pages = [];
-      current = 0;
+      anchor = startAt;
       layout();
+    },
+    goTo(block: number) {
+      const destination = { block, word: 0 };
+      turnTo(findPage(destination), destination);
+    },
+    refresh() {
+      if (blocks.length && !turning) layout();
     },
     close() {
       blocks = [];

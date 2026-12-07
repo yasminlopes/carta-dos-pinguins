@@ -17,12 +17,12 @@ export function encryptedLetter(): Plugin {
     async load(id) {
       if (id !== RESOLVED_ID) return;
       this.addWatchFile(scenesFile);
-      const { content, password, hint } = await readContent(mode);
+      const { content, password, hints } = await readContent(mode);
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const iv = crypto.getRandomValues(new Uint8Array(12));
       const key = await deriveKey(password, salt, 'encrypt');
       const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(content));
-      const encrypted: EncryptedLetter = { salt: toBase64(salt), iv: toBase64(iv), data: toBase64(data), hint };
+      const encrypted: EncryptedLetter = { salt: toBase64(salt), iv: toBase64(iv), data: toBase64(data), hints };
       return `export default ${JSON.stringify(encrypted)}`;
     },
   };

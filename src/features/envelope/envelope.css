@@ -96,7 +96,9 @@ input {
 .padlock { flex: none; width: 28px; margin-left: 12px; overflow: visible; }
 .shackle { transform-origin: 28px 20px; transition: transform 0.25s ease; }
 body:not([data-phase='closed']) .shackle { transform: translateY(-4px) rotate(24deg); }
-#hint { margin-top: 14px; color: var(--ink-soft); font-size: 0.9375rem; }
+#hint { display: grid; gap: 6px; margin-top: 14px; color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.4; text-wrap: balance; }
+#hint span + span { animation: appear 0.6s ease; }
+@keyframes appear { from { opacity: 0; } }
 #notice { min-height: 3em; line-height: 1.5; text-wrap: balance; margin-top: 6px; color: var(--cherry); font-size: 0.9375rem; }
 .wrong .field { animation: shake 0.4s ease; }
 @keyframes shake {
@@ -113,7 +115,7 @@ body[data-phase='reading'] .envelope { transform: translateY(150px) scale(1.06);
 body:not([data-phase='closed']) .lookout { opacity: 0; transform: translateY(-16px); }
 
 .closing .book { animation: leave 0.5s ease-in forwards; }
-.closing .reader > :not(.book) { opacity: 0; transition: opacity 0.25s; }
+.closing :is(.reader > :not(.book-frame), #ribbon) { opacity: 0; transition: opacity 0.25s; }
 .closing[data-phase='closed'] .seal { transition: scale 0.3s 1s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.15s 1s; }
 .closing[data-phase='closed'] .lookout { transition-delay: 1.3s; }
 .closing[data-phase='closed'] form { transition-delay: 1.4s; }

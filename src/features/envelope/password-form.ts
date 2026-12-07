@@ -1,16 +1,37 @@
-import { decryptLetter, hint } from '../../core/decrypt.ts';
+import { decryptLetter, hints } from '../../core/decrypt.ts';
 import type { Letter } from '../../core/types.ts';
 import { getElement } from '../../shared/dom.ts';
-import { getScolding } from './scoldings.ts';
+import { SCOLDINGS } from './scoldings.ts';
+
+const FAILURES_PER_HINT = 2;
 
 export function createPasswordForm(onUnlock: (letter: Letter) => Promise<void>) {
   const form = getElement<HTMLFormElement>('password-form');
   const input = getElement<HTMLInputElement>('password');
   const submit = getElement<HTMLButtonElement>('unlock');
   const notice = getElement('notice');
+  const hintList = getElement('hint');
   let failures = 0;
+  let scolded = 0;
 
-  getElement('hint').textContent = hint;
+  function showHints(count: number) {
+    while (hintList.childElementCount > count) hintList.lastElementChild?.remove();
+    for (const hint of hints.slice(hintList.childElementCount, count)) {
+      const line = document.createElement('span');
+      line.textContent = hint;
+      hintList.append(line);
+    }
+  }
+
+  function getReply() {
+    const shown = hintList.childElementCount;
+    showHints(1 + Math.floor(failures / FAILURES_PER_HINT));
+    if (hintList.childElementCount > shown) return 'Não é essa. Mas soltei mais uma dica aí em cima.';
+    if (failures === 1) return 'Não é essa.';
+    return SCOLDINGS[scolded++ % SCOLDINGS.length];
+  }
+
+  showHints(1);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -26,12 +47,14 @@ export function createPasswordForm(onUnlock: (letter: Letter) => Promise<void>) 
     const letter = await decryptLetter(input.value).catch(() => null);
     if (letter) {
       failures = 0;
+      scolded = 0;
       input.value = '';
       input.blur();
       await onUnlock(letter);
+      showHints(1);
     } else {
       failures += 1;
-      notice.textContent = getScolding(failures);
+      notice.textContent = getReply();
       form.classList.add('wrong');
       input.select();
     }

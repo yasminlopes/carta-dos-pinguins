@@ -2,7 +2,7 @@ import encrypted from 'virtual:letter';
 import { deriveKey } from './key.ts';
 import type { Letter } from './types.ts';
 
-export const hint = encrypted.hint;
+export const hints = encrypted.hints;
 
 const toBytes = (base64: string) => Uint8Array.from(atob(base64), (char) => char.charCodeAt(0));
 

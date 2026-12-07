@@ -1,4 +1,4 @@
-const SCOLDINGS = [
+export const SCOLDINGS = [
   'Não é essa. Essa carta é pra você? Se não for... saia daqui kkkk',
   'Eita, curiosidade hein????',
   'Os pinguins tão te julgando.',
@@ -8,6 +8,3 @@ const SCOLDINGS = [
   'Olha, eu admiro a persistência. Mas não.',
   'Vou contar pra dona da carta, hein.',
 ];
-
-export const getScolding = (attempt: number) =>
-  attempt < 3 ? 'Não é essa.' : SCOLDINGS[(attempt - 3) % SCOLDINGS.length];

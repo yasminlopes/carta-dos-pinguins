@@ -12,14 +12,14 @@ cp .env.example .env
 pnpm dev
 ```
 
-A carta, a senha e a dica ficam no `.env`, fora do git. No texto, linha em branco começa um parágrafo, `# ` vira título, `## ` vira subtítulo, `> ` vira despedida, `| ` vira bilhete e `~ nome` põe um desenho (um SVG do objeto `scenes`, exportado pelo `private/scenes.ts`, que também fica fora do git). `__assim__` sublinha, e `~ foto 1 2` mostra `LETTER_PHOTO_1` e `LETTER_PHOTO_2` (webp em base64). `LETTER_PLAYLIST` é opcional: o código de uma playlist do Spotify, que vira um botão de ouvir durante a leitura. O texto fica entre aspas simples, então não use apóstrofo nele.
+A carta, a senha e as dicas ficam no `.env`, fora do git. No texto, linha em branco começa um parágrafo, `# ` vira título, `## ` começa um capítulo numa página nova (`## Título ~ nome` põe um desenho em cima), `> ` vira despedida, `| ` vira bilhete e `~ nome` põe um desenho (um SVG do objeto `scenes`, exportado pelo `private/scenes.ts`, que também fica fora do git). `__assim__` sublinha, e `~ foto 1 2` mostra `LETTER_PHOTO_1` e `LETTER_PHOTO_2` (webp em base64). `LETTER_PLAYLIST` é opcional: o código de uma playlist do Spotify, que vira um botão de ouvir durante a leitura. O texto fica entre aspas simples, então não use apóstrofo nele.
 
-Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINT` e `LETTER_BUNDLE` (o conteúdo do `private/bundle.txt`). Mudou a carta, gere de novo. Nunca use o prefixo `VITE_`, porque ele manda o valor pro navegador.
+Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINTS` e `LETTER_BUNDLE` (o conteúdo do `private/bundle.txt`). Mudou a carta, gere de novo. Nunca use o prefixo `VITE_`, porque ele manda o valor pro navegador.
 
 ## Pastas
 
 - `src/core`: a senha e a carta trancada.
-- `src/features`: envelope, livro (`book`) e música (`player`), cada um com o seu código e o seu estilo.
+- `src/features`: envelope, livro (`book`), marcador de página (`bookmark`) e música (`player`), cada um com o seu código e o seu estilo.
 - `src/shared`: o que todo mundo usa (pinguins, cores, ajudantes de tela).
 - `build`: junta e cifra a carta na hora do build.
 
@@ -27,4 +27,4 @@ Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINT` e 
 
 O `vercel.json` só deixa rodar o código do próprio site e o tocador do Spotify, e pede pros buscadores não indexarem nada. Noutra hospedagem, repita esses cabeçalhos.
 
-A dica aparece na página. Senha curta dá pra descobrir por tentativa: prefira uma frase.
+As dicas ficam em `LETTER_HINTS`, separadas por `|`: a primeira aparece sempre, e as outras conforme a pessoa erra. Todas dão pra ler no código da página. Senha curta dá pra descobrir por tentativa: prefira uma frase.

@@ -1,9 +1,10 @@
-.reader { min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 16px; }
+.reader { --reserved: 150px; position: relative; min-height: 100svh; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 16px; }
+.book-frame { position: relative; width: min(100%, 480px); }
+.book-frame:has(.spread) { width: min(100%, 1040px); }
 .book {
-  --page-height: clamp(380px, calc(100svh - 150px), 720px);
+  --page-height: clamp(340px, calc(100svh - var(--reserved)), 720px);
   position: relative;
   display: grid;
-  width: min(100%, 480px);
   height: var(--page-height);
   perspective: 2200px;
   outline: 0;
@@ -11,7 +12,7 @@
   touch-action: pan-y;
   animation: arrive 0.9s var(--ease-out);
 }
-.book.spread { grid-template-columns: 1fr 1fr; width: min(100%, 1040px); }
+.book.spread { grid-template-columns: 1fr 1fr; }
 .page {
   min-width: 0;
   height: var(--page-height);
@@ -33,8 +34,11 @@
 .leaf .page:last-child { transform: rotateY(180deg); }
 
 .page h2 { margin-bottom: 0.9em; font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
-.page h3 { display: table; margin: 1.6em 0 0.7em; background: linear-gradient(#f5b21a, #f5b21a) 0 92% / 100% 0.28em no-repeat; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
-.page p { white-space: pre-line; }
+.page h3 { display: grid; justify-items: start; margin-bottom: 0.45em; font-size: 5rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.page h3.long-title { margin-bottom: 0.6em; font-size: 3rem; }
+.page h3 span { background: linear-gradient(#f5b21a, #f5b21a) 0 90% / 100% 0.16em no-repeat; }
+.cover { width: 190px; margin-bottom: -0.1em; overflow: visible; }
+.page p { white-space: pre-line; text-wrap: pretty; }
 .page p + p { margin-top: 1.1em; }
 .page .drawing { display: flex; justify-content: center; margin-block: 1.6em; }
 .drawing .penguin { width: 118px; }

@@ -9,5 +9,5 @@ export interface EncryptedLetter {
   salt: string;
   iv: string;
   data: string;
-  hint: string;
+  hints: string[];
 }

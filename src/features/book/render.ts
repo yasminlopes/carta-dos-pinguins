@@ -3,7 +3,7 @@ import type { Letter } from '../../core/types.ts';
 export function fillText(element: HTMLElement, raw: string) {
   element.dataset.raw = raw;
   element.replaceChildren(
-    ...raw.split(/__(.+?)__/).map((chunk, index) => {
+    ...raw.replaceAll(' :)', '\u00a0:)').split(/__(.+?)__/).map((chunk, index) => {
       if (index % 2 === 0) return chunk;
       const underline = document.createElement('u');
       underline.textContent = chunk;
@@ -32,6 +32,17 @@ function renderDrawing(svg = '') {
   return drawing;
 }
 
+function renderChapter(heading: string, scenes: Letter['scenes']) {
+  const [title, cover = ''] = heading.split(' ~ ');
+  const chapter = document.createElement('h3');
+  chapter.innerHTML = scenes[cover.trim()] ?? '';
+  chapter.classList.toggle('long-title', title.length > 6);
+  const label = document.createElement('span');
+  label.textContent = title;
+  chapter.append(label);
+  return chapter;
+}
+
 export function renderLetter({ text, photos, scenes }: Letter): HTMLElement[] {
   return text.split(/\n\s*\n/).map((block) => {
     const marker = block.match(/^(##|[#>~|]) /)?.[1];
@@ -39,7 +50,8 @@ export function renderLetter({ text, photos, scenes }: Letter): HTMLElement[] {
       const [name, ...ids] = block.slice(2).trim().split(/\s+/);
       return name === 'foto' ? renderPhotos(ids, photos) : renderDrawing(scenes[name]);
     }
-    const element = document.createElement(marker === '#' ? 'h2' : marker === '##' ? 'h3' : 'p');
+    if (marker === '##') return renderChapter(block.slice(3), scenes);
+    const element = document.createElement(marker === '#' ? 'h2' : 'p');
     if (marker === '>') element.className = 'farewell';
     if (marker === '|') element.className = 'note';
     fillText(element, marker ? block.slice(marker.length + 1) : block);

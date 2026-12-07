@@ -1,0 +1,7 @@
+#ribbon { position: absolute; z-index: 4; top: -5px; right: 0; display: grid; justify-items: center; align-items: start; width: 44px; min-height: 48px; padding: 0; border-radius: 8px; background: none; animation: unroll 0.5s 0.7s var(--ease-out) backwards; transform-origin: top; }
+#ribbon::before { content: ''; width: 14px; height: 38px; background: var(--cherry); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); transition: height 0.25s var(--ease-out); }
+#ribbon:is(:hover, [aria-expanded='true'])::before { height: 46px; }
+#chapters { position: absolute; z-index: 5; top: 48px; right: 8px; display: grid; padding: 6px; border-radius: 16px; background: var(--paper); box-shadow: 0 14px 34px rgb(35 31 32 / 0.24); animation: unroll 0.25s var(--ease-out); transform-origin: top right; }
+#chapters button { padding: 0 18px; border-radius: 11px; background: none; color: var(--ink); text-align: left; }
+#chapters button:hover { background: #f1f0ef; }
+@keyframes unroll { from { opacity: 0; transform: scaleY(0.2); } }
