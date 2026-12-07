@@ -33,6 +33,15 @@
 .leaf .page { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; box-shadow: 0 0 22px rgb(35 31 32 / 0.2); }
 .leaf .page:last-child { transform: rotateY(180deg); }
 
+.leaf.flip { transform-origin: center; }
+
+.book.spread.closed { translate: 25%; }
+.page.back-cover { position: relative; display: grid; align-content: center; justify-items: center; gap: 18px; overflow: hidden; border-radius: 8px 4px 4px 8px; background: linear-gradient(to left, rgb(35 31 32 / 0.16), transparent 2.5%, rgb(35 31 32 / 0.14) 5%, transparent 6.5%) #f5b21a; }
+.leaf .page.back-cover { position: absolute; }
+.cover-doodles { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.couple { position: relative; width: min(62%, 230px); overflow: visible; }
+.back-cover p { position: relative; font-weight: 700; }
+
 .page h2 { margin-bottom: 0.9em; font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
 .page h3 { display: grid; justify-items: start; margin-bottom: 0.45em; font-size: 5rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
 .page h3.long-title { margin-bottom: 0.6em; font-size: 3rem; }

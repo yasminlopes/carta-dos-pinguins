@@ -4,4 +4,5 @@
 #chapters { position: absolute; z-index: 5; top: 48px; right: 8px; display: grid; padding: 6px; border-radius: 16px; background: var(--paper); box-shadow: 0 14px 34px rgb(35 31 32 / 0.24); animation: unroll 0.25s var(--ease-out); transform-origin: top right; }
 #chapters button { padding: 0 18px; border-radius: 11px; background: none; color: var(--ink); text-align: left; }
 #chapters button:hover { background: #f1f0ef; }
+.book-frame:has(.closed) :is(#ribbon, #chapters) { display: none; }
 @keyframes unroll { from { opacity: 0; transform: scaleY(0.2); } }

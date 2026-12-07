@@ -62,17 +62,18 @@ export const penguin = (kind: PenguinKind, { mirrored = false, ...details }: Pen
 <svg class="penguin" viewBox="0 0 130 196" fill="none" stroke-linecap="round" aria-hidden="true"${mirrored ? ' style="transform:scaleX(-1)"' : ''}>${penguinBody(kind, details)}</svg>`;
 
 const shapes = ['M0 12L14 0L24 14L38 4', 'M0 16L14 0', 'M0 0L24 8', 'M0 8L26 0L50 10', 'M0 0L4 20'];
-const marks: [x: number, y: number, shape: number, dark?: 1][] = [
+export type Mark = [x: number, y: number, shape: number, dark?: 1];
+const marks: Mark[] = [
   [6, 7, 0], [46, 11, 1], [44, 4, 2], [60, 6, 4], [84, 6, 3], [92, 19, 1, 1],
   [4, 27, 2, 1], [94, 38, 0], [5, 50, 4], [90, 57, 2], [7, 70, 3], [92, 76, 1],
   [14, 86, 1, 1], [32, 93, 0], [56, 95, 2], [74, 89, 4, 1], [88, 92, 3],
 ];
-const doodles = `<svg class="doodles" aria-hidden="true">${marks
-  .map(([x, y, shape, dark]) => `<svg x="${x}%" y="${y}%" overflow="visible"><path d="${shapes[shape]}" stroke="${dark ? BLACK : YELLOW}" /></svg>`)
+export const scatter = (marks: Mark[], className: string, color: string) => `<svg class="${className}" aria-hidden="true">${marks
+  .map(([x, y, shape, dark]) => `<svg x="${x}%" y="${y}%" overflow="visible"><path d="${shapes[shape]}" stroke="${dark ? BLACK : color}" /></svg>`)
   .join('')}</svg>`;
 
 export function drawBackground(envelope: Element) {
-  document.body.insertAdjacentHTML('afterbegin', chalk + doodles);
+  document.body.insertAdjacentHTML('afterbegin', chalk + scatter(marks, 'doodles', YELLOW));
   envelope.insertAdjacentHTML(
     'beforeend',
     `<div class="lookout left">${penguin('tall')}</div><div class="lookout right">${penguin('short', { mirrored: true })}</div>`,

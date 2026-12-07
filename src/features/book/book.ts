@@ -1,9 +1,11 @@
 import { REDUCED_MOTION } from '../../shared/dom.ts';
+import { createBackCover } from './back-cover.ts';
 import { type Anchor, createPage, getAnchor, paginate } from './paginate.ts';
 
 const TWO_PAGES = matchMedia('(min-width: 820px)');
 const SWIPE_DISTANCE = 45;
 const RESIZE_TOLERANCE = 120;
+const TURN = { duration: 850, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)' };
 
 interface BookOptions {
   book: HTMLElement;
@@ -19,6 +21,7 @@ export function createBook({ book, previous, next, counter, onMove }: BookOption
   let current = 0;
   let anchor: Anchor = { block: 0, word: 0 };
   let turning = false;
+  let closed = false;
   let viewport = [0, 0];
 
   const step = () => (TWO_PAGES.matches ? 2 : 1);
@@ -42,11 +45,19 @@ export function createBook({ book, previous, next, counter, onMove }: BookOption
   }
 
   function show() {
+    book.classList.toggle('closed', closed);
+    if (closed) {
+      book.replaceChildren(createBackCover());
+      counter.textContent = 'Fim';
+      previous.disabled = false;
+      next.disabled = true;
+      return;
+    }
     book.replaceChildren(...openFaces(current));
     const last = Math.min(current + step(), pages.length);
     counter.textContent = `${last > current + 1 ? `${current + 1} e ${last}` : last} de ${pages.length}`;
     previous.disabled = current === 0;
-    next.disabled = last >= pages.length;
+    next.disabled = false;
   }
 
   function layout() {
@@ -54,11 +65,47 @@ export function createBook({ book, previous, next, counter, onMove }: BookOption
     book.classList.toggle('spread', step() === 2);
     book.replaceChildren();
     pages = paginate(blocks, book);
+    if (closed) anchor = getAnchor(pages[pages.length - 1]);
     current = findPage(anchor);
     show();
   }
 
-  async function turnTo(target: number, destination = pages[target] && getAnchor(pages[target])) {
+  async function animateLeaf(leaf: HTMLElement, forward: boolean) {
+    const frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
+    turning = true;
+    book.append(leaf);
+    await leaf.animate(forward ? frames : frames.reverse(), { ...TURN, fill: 'both' }).finished.catch(() => {});
+    turning = false;
+    if (blocks.length) show();
+  }
+
+  function createLeaf(...faces: HTMLElement[]) {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.append(...faces);
+    return leaf;
+  }
+
+  function setClosed(value: boolean) {
+    if (turning) return;
+    closed = value;
+    if (closed) onMove(null);
+    if (REDUCED_MOTION.matches) return show();
+
+    const faces = openFaces(current);
+    const leaf = createLeaf(faces.pop()!, createBackCover());
+    book.replaceChildren(...faces);
+    book.classList.toggle('closed', closed);
+    if (step() === 2) {
+      const shift = [{ translate: '0' }, { translate: '25%' }];
+      book.animate(closed ? shift : shift.reverse(), TURN);
+    } else {
+      leaf.classList.add('flip');
+    }
+    animateLeaf(leaf, closed);
+  }
+
+  function turnTo(target: number, destination = pages[target] && getAnchor(pages[target])) {
     if (turning || target === current || !pages[target]) return;
     const origin = current;
     const forward = target > origin;
@@ -67,31 +114,22 @@ export function createBook({ book, previous, next, counter, onMove }: BookOption
     onMove(target + step() >= pages.length ? null : anchor);
     if (REDUCED_MOTION.matches) return show();
 
-    turning = true;
     const [before, after] = forward ? [origin, target] : [target, origin];
-    const leaf = document.createElement('div');
-    leaf.className = 'leaf';
     if (step() === 2) {
       book.replaceChildren(createFace(pageAt(before), 'page-left'), createFace(pageAt(after + 1), 'page-right'));
-      leaf.append(createFace(pageAt(before + 1), 'page-right'), createFace(pageAt(after), 'page-left'));
+      animateLeaf(createLeaf(createFace(pageAt(before + 1), 'page-right'), createFace(pageAt(after), 'page-left')), forward);
     } else {
       book.replaceChildren(createFace(pageAt(after), 'page-single'));
-      leaf.append(createFace(pageAt(before), 'page-single'), createFace(createPage(), 'page-back'));
+      animateLeaf(createLeaf(createFace(pageAt(before), 'page-single'), createFace(createPage(), 'page-back')), forward);
     }
-    book.append(leaf);
-    const frames = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-180deg)' }];
-    await leaf
-      .animate(forward ? frames : frames.reverse(), {
-        duration: 850,
-        easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
-        fill: 'both',
-      })
-      .finished.catch(() => {});
-    turning = false;
-    if (blocks.length) show();
   }
 
-  const turn = (direction: 1 | -1) => turnTo(current + direction * step());
+  function turn(direction: 1 | -1) {
+    if (closed) return direction < 0 && setClosed(false);
+    const target = current + direction * step();
+    if (target >= pages.length) return setClosed(true);
+    turnTo(target);
+  }
 
   previous.addEventListener('click', () => turn(-1));
   next.addEventListener('click', () => turn(1));
@@ -121,6 +159,7 @@ export function createBook({ book, previous, next, counter, onMove }: BookOption
     open(newBlocks: HTMLElement[], startAt: Anchor) {
       blocks = newBlocks;
       anchor = startAt;
+      closed = false;
       layout();
     },
     goTo(block: number) {
