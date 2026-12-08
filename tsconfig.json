@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "build", "private", "vite.config.ts"]
+  "include": ["api", "src", "build", "private", "vite.config.ts"]
 }

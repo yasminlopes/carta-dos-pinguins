@@ -5,6 +5,7 @@ import { createBookmark } from './features/bookmark/bookmark.ts';
 import { loadPosition, savePosition } from './features/bookmark/position.ts';
 import { createEnvelope } from './features/envelope/envelope.ts';
 import { createPasswordForm } from './features/envelope/password-form.ts';
+import { sendNotice } from './features/notice/notice.ts';
 import { createPlayer } from './features/player/player.ts';
 import { getElement } from './shared/dom.ts';
 import { drawBackground } from './shared/penguins.ts';
@@ -32,6 +33,7 @@ const bookmark = createBookmark({
 });
 
 const passwordForm = createPasswordForm(async (letter) => {
+  sendNotice(letter.notice);
   player.setPlaylist(letter.playlist);
   await envelope.open();
   const blocks = renderLetter(letter);

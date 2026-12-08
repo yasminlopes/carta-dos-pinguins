@@ -16,6 +16,8 @@ A carta, a senha e as dicas ficam no `.env`, fora do git. No texto, linha em bra
 
 Na hospedagem, rode `pnpm bundle` e cadastre `LETTER_PASSWORD`, `LETTER_HINTS` e `LETTER_BUNDLE` (o conteúdo do `private/bundle.txt`). Mudou a carta, gere de novo. Nunca use o prefixo `VITE_`, porque ele manda o valor pro navegador.
 
+Aviso de abertura, opcional: com `LETTER_NOTICE_KEY` e `LETTER_NOTICE_TOPIC` preenchidos, cada vez que alguém acerta a senha chega um "Abriram a carta." nesse canal do [ntfy](https://ntfy.sh). Não guarda IP, aparelho nem lugar. Abrindo o site uma vez com `#` e o valor de `LETTER_OWNER_KEY` no fim do endereço, aquele aparelho para de avisar. Use valores longos e aleatórios nos três.
+
 ## Pastas
 
 - `src/core`: a senha e a carta trancada.

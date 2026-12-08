@@ -29,16 +29,20 @@ function readPhotos(env: Record<string, string>): Letter['photos'] {
 export async function readContent(mode: string) {
   const env = loadEnv(mode, root, 'LETTER_');
   const { LETTER_BUNDLE, LETTER_TEXT, LETTER_PASSWORD: password, LETTER_HINTS = '', LETTER_PLAYLIST: playlist = '' } = env;
+  const { LETTER_NOTICE_KEY: key, LETTER_OWNER_KEY: ownerKey = '' } = env;
+  const notice = key ? { key, ownerKey } : undefined;
   if (!password || !(LETTER_BUNDLE || LETTER_TEXT)) throw new Error('Missing the password or the letter. See the README.');
   const hints = LETTER_HINTS.split('|').map((hint) => hint.trim());
   if (LETTER_BUNDLE) {
-    return { password, hints, content: brotliDecompressSync(Buffer.from(LETTER_BUNDLE, 'base64')).toString() };
+    const letter: Letter = JSON.parse(brotliDecompressSync(Buffer.from(LETTER_BUNDLE, 'base64')).toString());
+    return { password, hints, content: JSON.stringify({ ...letter, notice }) };
   }
   const letter: Letter = {
     text: LETTER_TEXT.replace(/\r/g, '').trim(),
     photos: readPhotos(env),
     scenes: await readScenes(),
     playlist,
+    notice,
   };
   return { password, hints, content: JSON.stringify(letter) };
 }
