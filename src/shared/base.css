@@ -1,6 +1,8 @@
 :root {
   --air: #e9ebec;
   --paper: #fff;
+  --texture: url('./paper.webp') 0 0 / 320px;
+  --leather: url('./leather.webp') 0 0 / 260px;
   --cherry: #b02a41;
   --ink: #231f20;
   --ink-soft: #5f5a5b;

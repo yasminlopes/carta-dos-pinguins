@@ -35,12 +35,14 @@
                   <path d="M31 24L36 18M4 28L10 30" stroke="#231f20" />
                 </g>
               </pattern>
+              <pattern id="paper" width="150" height="150" patternUnits="userSpaceOnUse"><image href="/src/shared/paper.webp" width="150" height="150" /></pattern>
               <linearGradient id="fold-left" x1="0" x2="1"><stop stop-color="#fbfbfa" /><stop offset="1" stop-color="#eceae8" /></linearGradient>
               <linearGradient id="fold-right" x1="1" x2="0"><stop stop-color="#fbfbfa" /><stop offset="1" stop-color="#eceae8" /></linearGradient>
               <linearGradient id="fold-bottom" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff" /><stop offset="1" stop-color="#f8f7f6" /></linearGradient>
               <radialGradient id="wax" cx="0.36" cy="0.3" r="0.8"><stop stop-color="#d3485c" /><stop offset="0.6" stop-color="#b02a41" /><stop offset="1" stop-color="#8f1d32" /></radialGradient>
             </defs>
-            <rect width="300" height="200" fill="url(#lining)" />
+            <rect x="0.8" y="0.8" width="298.4" height="198.4" fill="url(#lining)" />
+            <rect x="0.8" y="0.8" width="298.4" height="198.4" fill="url(#paper)" class="grain" />
           </svg>
           <div class="sheet"><i></i><i></i><i></i><i></i></div>
           <svg class="pocket" viewBox="0 0 300 200">
@@ -48,15 +50,18 @@
             <path d="M300 0L150 112L300 200Z" fill="url(#fold-right)" />
             <path d="M0 201L138 100Q150 91 162 100L300 201Z" fill="#231f20" opacity="0.07" transform="translate(0 -2.500)" />
             <path d="M0 200L138 99Q150 90 162 99L300 200Z" fill="url(#fold-bottom)" stroke="#dedbd8" stroke-width="0.700" />
+            <path d="M0 0L135.3 101L138 99Q150 90 162 99L164.7 101L300 0V200H0Z" fill="url(#paper)" class="grain" />
           </svg>
           <div class="flap">
             <svg class="flap-inside" viewBox="0 0 300 130">
               <path d="M0 0H300L163 121Q150 132 137 121Z" fill="#fff" />
               <path d="M14 0H286L161 110Q150 119 139 110Z" fill="url(#lining)" />
+              <path d="M0 0H300L163 121Q150 132 137 121Z" fill="url(#paper)" class="grain" />
             </svg>
             <svg class="flap-outside" viewBox="0 0 300 130">
               <path d="M0 0H300L163 121Q150 132 137 121Z" fill="#fff" stroke="#e3e0dd" stroke-width="0.700" />
               <path d="M17 5.500H283L161 113Q150 122 139 113Z" fill="none" stroke="#f5b21a" stroke-width="1.100" />
+              <path d="M0 0H300L163 121Q150 132 137 121Z" fill="url(#paper)" class="grain" />
             </svg>
           </div>
           <svg class="seal" viewBox="0 0 64 64">
