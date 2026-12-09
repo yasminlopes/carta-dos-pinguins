@@ -104,6 +104,9 @@
 .drawing .penguin { width: 118px; }
 .note { padding: 0.9em 1.1em; border-radius: 16px 16px 16px 4px; background: rgb(110 84 50 / 0.1); font-size: 0.97em; }
 .drawing .scene { width: min(100%, 330px); }
+.drawing.optional { margin-bottom: 0; }
+.fury .sad { display: none; }
+body.night .drawing svg, body.night h3 svg { filter: drop-shadow(0 0 0.6px rgb(236 232 227 / 0.85)); }
 u { text-decoration: underline 0.14em #f5b21a; text-underline-offset: 0.2em; }
 .photos { display: flex; justify-content: center; gap: 6px; margin-block: 1.5em; }
 .photos img { width: min(44%, 150px); aspect-ratio: 2 / 3; padding: 7px 7px 22px; box-sizing: content-box; object-fit: cover; background: #fff; box-shadow: 0 3px 12px rgb(35 31 32 / 0.22); rotate: -3deg; }
@@ -119,8 +122,15 @@ nav span { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-n
 nav button { display: grid; place-items: center; width: 44px; padding: 0; }
 nav button:disabled { opacity: 0.25; cursor: default; }
 nav svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-#close-letter, #toggle-player { background: none; color: var(--ink-soft); }
-#close-letter:hover, #toggle-player:hover { color: var(--ink); }
+#close-letter, #toggle-player, #open-scrapbook { background: none; color: var(--ink-soft); }
+#close-letter:hover, #toggle-player:hover, #open-scrapbook:hover { color: var(--ink); }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; }
 @keyframes leave { to { opacity: 0; transform: translateY(60px) scale(0.55); } }
 @keyframes arrive { from { opacity: 0; transform: translateY(36px) scale(0.95); } }
+
+body.night .book {
+  --board: #2b2830;
+  --gutter-right: linear-gradient(to right, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.28) 1.6%, rgb(0 0 0 / 0.12) 4.5%, rgb(0 0 0 / 0.04) 9%, transparent 34%, transparent 82%, rgb(0 0 0 / 0.08));
+  --gutter-left: linear-gradient(to left, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.22) 1.6%, rgb(0 0 0 / 0.09) 4.5%, rgb(0 0 0 / 0.03) 9%, transparent 34%, transparent 82%, rgb(0 0 0 / 0.08));
+}
+body.night .page h3 span { color: var(--ink); }

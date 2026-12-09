@@ -55,6 +55,23 @@ function splitParagraph(page: HTMLElement, block: HTMLElement): HTMLElement | nu
   return rest;
 }
 
+const MIN_DRAWING_HEIGHT = 110;
+
+function fitDrawing(page: HTMLElement, drawing: HTMLElement) {
+  const svg = drawing.firstElementChild as SVGElement | null;
+  if (!svg) return false;
+  let fitting = 0;
+  let limit = Math.floor(svg.getBoundingClientRect().height);
+  while (limit - fitting > 1) {
+    const middle = (fitting + limit) >> 1;
+    svg.style.height = `${middle}px`;
+    if (overflows(page)) limit = middle;
+    else fitting = middle;
+  }
+  svg.style.height = `${fitting}px`;
+  return fitting >= MIN_DRAWING_HEIGHT && !overflows(page);
+}
+
 export function paginate(blocks: HTMLElement[], container: HTMLElement): HTMLElement[] {
   const pages: HTMLElement[] = [];
   const queue = blocks.map((block, index) => {
@@ -72,6 +89,12 @@ export function paginate(blocks: HTMLElement[], container: HTMLElement): HTMLEle
   let page = startPage();
   for (let block = queue.shift(); block; block = queue.shift()) {
     if (block.matches('h3') && page.children.length) page = startPage();
+    if (block.matches('.optional')) {
+      if (!page.children.length) continue;
+      page.append(block);
+      if (overflows(page) && !fitDrawing(page, block)) block.remove();
+      continue;
+    }
     page.append(block);
     if (!overflows(page)) continue;
     const isAlone = page.children.length === 1;

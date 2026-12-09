@@ -1,5 +1,8 @@
 @import './shared/base.css';
 @import './features/envelope/envelope.css';
+@import './features/shade/shade.css';
+@import './features/receipt/receipt.css';
 @import './features/book/book.css';
 @import './features/bookmark/bookmark.css';
 @import './features/player/player.css';
+@import './features/scrapbook/scrapbook.css';

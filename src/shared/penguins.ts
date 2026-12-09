@@ -28,6 +28,8 @@ const bodies = {
     belly: 'M74 76C98 92 104 146 84 170L62 172C60 140 64 104 74 76Z',
     chest: 'M74 76C86 84 92 96 94 108C86 110 76 108 68 104C70 92 72 84 74 76Z',
     face: `${eye(58, 40)}${eye(74, 42)}`,
+    sad: 'M49 32L62 28M70 30L83 35',
+    tear: [77, 52],
     beak: [84, 50],
   },
   short: {
@@ -35,12 +37,14 @@ const bodies = {
     belly: 'M77 108C100 118 106 152 86 170L62 172C62 148 66 126 77 108Z',
     chest: 'M77 108C88 113 94 122 96 131C86 133 76 131 69 128C71 120 74 113 77 108Z',
     face: `${eye(56, 80, 8)}${eye(75, 82, 8)}`,
+    sad: 'M46 71L60 67M70 69L85 74',
+    tear: [79, 94],
     beak: [86, 91],
   },
 };
 
 export function penguinBody(kind: PenguinKind, { wing = 'M92 128C100 134 106 142 111 150', extra = '' }: PenguinDetails = {}) {
-  const { back, belly, chest, face, beak: [x, y] } = bodies[kind];
+  const { back, belly, chest, face, sad, tear: [tx, ty], beak: [x, y] } = bodies[kind];
   return `
   <path d="${belly}" fill="#fff" />
   <g filter="url(#chalk)">
@@ -55,7 +59,11 @@ export function penguinBody(kind: PenguinKind, { wing = 'M92 128C100 134 106 142
     <path d="M${x} ${y + 6}L${x + 16} ${y + 5}" stroke="${BLACK}" stroke-width="4" />
     ${extra}
   </g>
-  <g class="eyes">${face}</g>`;
+  <g class="eyes">${face}</g>
+  <g class="sad">
+    <path d="${sad}" stroke="#fff" stroke-width="3" />
+    <path class="tear" d="M${tx} ${ty}C${tx - 3.500} ${ty + 6} ${tx - 3.500} ${ty + 10} ${tx} ${ty + 10}C${tx + 3.500} ${ty + 10} ${tx + 3.500} ${ty + 6} ${tx} ${ty}Z" fill="#8ec5f0" />
+  </g>`;
 }
 
 export const penguin = (kind: PenguinKind, { mirrored = false, ...details }: PenguinDetails & { mirrored?: boolean } = {}) => `

@@ -23,6 +23,8 @@
   </head>
   <body data-phase="closed">
     <main>
+      <button type="button" class="shade-toggle" data-shade-toggle aria-pressed="false" hidden><span class="shade-icon"></span></button>
+      <p id="shade-status" class="visually-hidden" role="status"></p>
       <section class="stage" id="stage">
         <h1 class="visually-hidden">Uma carta</h1>
         <div class="envelope" id="envelope" aria-hidden="true">
@@ -72,7 +74,7 @@
           </svg>
         </div>
         <form id="password-form" novalidate>
-          <label for="password">Essa carta tem senha</label>
+          <label for="password" id="password-label">Essa carta tem senha</label>
           <div class="field">
             <svg class="padlock" viewBox="0 0 40 46" aria-hidden="true">
               <path class="shackle" d="M12 20V12.500a8 8 0 0 1 16 0V20" fill="none" stroke="#231f20" stroke-width="3.600" stroke-linecap="round" />
@@ -100,8 +102,13 @@
         <div class="actions">
           <button type="button" id="close-letter">Guardar a carta</button>
           <button type="button" id="toggle-player" aria-controls="player" aria-expanded="false" hidden>Ouvir a playlist</button>
+          <button type="button" id="open-scrapbook" hidden></button>
         </div>
         <div id="player" hidden></div>
+      </section>
+      <section class="scrapbook" id="scrapbook" aria-labelledby="scrapbook-title" hidden>
+        <h2 id="scrapbook-title" tabindex="-1"></h2>
+        <div class="keepsakes" id="keepsakes"></div>
       </section>
     </main>
     <script type="module" src="/src/main.ts"></script>

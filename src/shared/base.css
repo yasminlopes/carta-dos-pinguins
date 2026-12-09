@@ -13,7 +13,18 @@
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 
-html { background: var(--air); }
+body.night {
+  --air: #141317;
+  --paper: #232026;
+  --texture: linear-gradient(rgb(30 28 33 / 0.94) 0 0), url('./paper.webp') 0 0 / 320px;
+  --leather: linear-gradient(rgb(22 20 25 / 0.95) 0 0), url('./leather.webp') 0 0 / 260px;
+  --ink: #ece8e3;
+  --ink-soft: #a9a3a6;
+  color-scheme: dark;
+}
+
+html { background: var(--air); transition: background 0.6s ease; }
+html:has(body.night) { background: #141317; }
 body {
   min-height: 100svh;
   color: var(--ink);
@@ -36,6 +47,8 @@ button {
   transition: background 0.2s;
 }
 button:hover { background: #000; }
+body.night button { color: #141317; }
+body.night button:hover { background: #fff; }
 button:disabled { cursor: progress; }
 button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 

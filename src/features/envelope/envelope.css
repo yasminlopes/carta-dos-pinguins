@@ -135,3 +135,13 @@ body:not([data-phase='closed']) .lookout { opacity: 0; transform: translateY(-16
   .envelope { width: min(78vw, 250px); }
 }
 .grain { mix-blend-mode: multiply; }
+
+body.night #fold-left stop, body.night #fold-right stop { stop-color: #2b2830; }
+body.night #fold-left stop:last-child, body.night #fold-right stop:last-child { stop-color: #222026; }
+body.night #fold-bottom stop { stop-color: #302d35; }
+body.night #lining rect { fill: #2d2a4a; }
+body.night .flap-inside path:first-child, body.night .flap-outside path:first-child { fill: #2b2830; stroke: #3d3943; }
+body.night .pocket path[stroke='#dedbd8'] { stroke: #3d3943; }
+body.night .sheet i { background: #3a3640; }
+body.night .sheet i:first-child { background: #f5b21a; }
+body.night .grain { mix-blend-mode: soft-light; opacity: 0.5; }
