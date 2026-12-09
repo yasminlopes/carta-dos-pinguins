@@ -1,0 +1,82 @@
+[data-shade-toggle], [data-shade-toggle]:hover { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 5; display: grid; place-items: center; width: 60px; height: 72px; padding: 0; border-radius: 16px; background: none; box-shadow: none; }
+[data-shade-toggle]:focus-visible { outline: 2px solid #f5b21a; outline-offset: 2px; }
+.shade-icon { display: grid; width: 44px; transition: transform 0.25s var(--ease-out); }
+[data-shade-toggle]:hover .shade-icon { transform: translateY(-3px) rotate(-4deg); }
+.shade-icon > span { grid-area: 1 / 1; }
+.shade-icon .sad { display: none; }
+.sunny, body.night .spooky { visibility: hidden; }
+body.night .sunny { visibility: visible; filter: drop-shadow(0 0 10px rgb(245 178 26 / 0.45)); }
+.spooky { filter: drop-shadow(0 3px 6px rgb(35 31 32 / 0.35)); }
+.spooky path[fill='#fff'] { fill: #3a3640; }
+.spooky path[fill='#f5b21a'] { fill: #5c1422; }
+.spooky path[stroke='#f5b21a'] { stroke: #5c1422; }
+.spooky path[fill='#231f20'] { fill: #0c0b0d; }
+.spooky .eyes circle:nth-child(odd) { fill: #ff2e4c; }
+.spooky .eyes circle:nth-child(even) { fill: #0c0b0d; transform: scaleY(0.4); transform-box: fill-box; transform-origin: center; }
+.spooky .eyes { filter: drop-shadow(0 0 2px #ff2e4c) drop-shadow(0 0 6px rgb(255 46 76 / 0.8)); animation: glare 2.6s ease-in-out infinite; }
+[data-shade-toggle]:hover .spooky .eyes { animation-duration: 0.9s; }
+
+@keyframes glare {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.6; }
+  50% { opacity: 0.1; }
+  55% { opacity: 0.6; }
+}
+
+.sad { display: none; }
+.sunny, body.night .spooky { visibility: hidden; }
+body.night .sunny { visibility: visible; }
+.spooky path[fill='#fff'] { fill: #3a3640; }
+.spooky path[fill='#f5b21a'] { fill: #5c1422; }
+.spooky path[stroke='#f5b21a'] { stroke: #5c1422; }
+.spooky path[fill='#231f20'] { fill: #0c0b0d; }
+.spooky .eyes circle:nth-child(odd) { fill: #ff2e4c; }
+.spooky .eyes circle:nth-child(even) { fill: #0c0b0d; transform: scaleY(0.4); transform-box: fill-box; transform-origin: center; }
+.spooky .eyes { filter: drop-shadow(0 0 2px #ff2e4c) drop-shadow(0 0 5px rgb(255 46 76 / 0.8)); animation: glare 2.6s ease-in-out infinite; }
+[data-shade-toggle]:hover .spooky .eyes { animation-duration: 0.9s; }
+
+@keyframes glare {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.6; }
+  50% { opacity: 0.1; }
+  55% { opacity: 0.6; }
+}
+
+.sad { display: none; }
+.sunny, body.night .spooky { visibility: hidden; }
+body.night .sunny { visibility: visible; }
+.spooky path[fill='#fff'] { fill: #2b2830; }
+.spooky path[fill='#f5b21a'], .spooky path[stroke='#f5b21a'] { fill: #5c1422; stroke: #5c1422; }
+.spooky path[stroke='#f5b21a'] { fill: none; }
+.spooky path[stroke='#231f20'] { stroke: #0c0b0d; }
+.spooky .eyes circle:nth-child(odd) { fill: #ff2e4c; }
+.spooky .eyes circle:nth-child(even) { fill: #0c0b0d; transform: scaleY(0.45); transform-box: fill-box; transform-origin: center; }
+.spooky .eyes { filter: drop-shadow(0 0 3px #ff2e4c) drop-shadow(0 0 6px rgb(255 46 76 / 0.7)); animation: glare 2.6s ease-in-out infinite; }
+[data-shade-toggle]:hover .spooky .eyes { animation-duration: 0.9s; }
+
+@keyframes glare {
+  0%, 100% { opacity: 1; }
+  45% { opacity: 0.55; }
+  50% { opacity: 0.1; }
+  55% { opacity: 0.55; }
+}
+
+.sad { opacity: 0; transition: opacity 0.6s ease; }
+body.night .sad { opacity: 1; }
+.eyes circle:nth-child(even) { transition: transform 0.6s ease; }
+body.night .eyes circle:nth-child(even) { transform: translateY(2.5px); }
+body.night .tear { animation: drip 2.4s ease-in infinite; }
+
+@keyframes drip {
+  0%, 30% { transform: none; opacity: 1; }
+  90% { transform: translateY(16px); opacity: 0; }
+  100% { transform: none; opacity: 0; }
+}
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: reveal 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
+
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150vmax at var(--reveal-x) var(--reveal-y)); }
+}
